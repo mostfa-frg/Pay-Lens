@@ -3,8 +3,10 @@
 No user catalogue is stored here. Category management and ownership belong to EasyPay.
 The service token is required *before* this provider sees request data.
 """
+
 import json
 from typing import Protocol
+
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 
@@ -39,10 +41,20 @@ class BackendProvidedCategoryProvider:
         try:
             raw = json.loads(catalog_json)
             if not isinstance(raw, list) or not (1 <= len(raw) <= 100):
-                raise CategoryCatalogError("categories must be a JSON array of 1-100 items")
+                raise CategoryCatalogError(
+                    "categories must be a JSON array of 1-100 items"
+                )
             categories = [Category.model_validate(entry) for entry in raw]
-        except (json.JSONDecodeError, ValidationError, TypeError) as exc:
-            raise CategoryCatalogError("Invalid category catalogue: expected id and name") from exc
+        except (
+            RecursionError,
+            ValueError,
+            json.JSONDecodeError,
+            ValidationError,
+            TypeError,
+        ) as exc:
+            raise CategoryCatalogError(
+                "Invalid category catalogue: expected id and name"
+            ) from exc
         ids = [entry.id for entry in categories]
         names = [entry.name.casefold() for entry in categories]
         if len(ids) != len(set(ids)) or len(names) != len(set(names)):
@@ -52,6 +64,7 @@ class BackendProvidedCategoryProvider:
 
 class InMemoryCategoryProvider:
     """Test double for the backend category catalogue; not persistence."""
+
     def __init__(self, categories: list[Category]):
         self.categories = categories
 
