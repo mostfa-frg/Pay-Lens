@@ -1,6 +1,8 @@
 """Accept only valid images, normalize and remove EXIF metadata before sending."""
+
 from io import BytesIO
-from PIL import Image, UnidentifiedImageError, ImageOps
+
+from PIL import Image, ImageOps, UnidentifiedImageError
 
 ALLOWED_FORMATS = {"JPEG": "image/jpeg", "PNG": "image/png", "WEBP": "image/webp"}
 
@@ -15,7 +17,9 @@ def normalize_receipt_image(raw: bytes, max_bytes: int) -> tuple[bytes, str]:
     try:
         with Image.open(BytesIO(raw)) as im:
             if im.format not in ALLOWED_FORMATS:
-                raise InvalidReceiptImage("Only JPEG, PNG, or WebP images are supported")
+                raise InvalidReceiptImage(
+                    "Only JPEG, PNG, or WebP images are supported"
+                )
             # Reject image decompression bombs and extreme dimensions.
             if im.width * im.height > 25_000_000:
                 raise InvalidReceiptImage("Image dimensions are too large")
@@ -27,5 +31,11 @@ def normalize_receipt_image(raw: bytes, max_bytes: int) -> tuple[bytes, str]:
             if len(normalized) > max_bytes:
                 raise InvalidReceiptImage("Normalized image exceeds upload limit")
             return normalized, "image/jpeg"
-    except (UnidentifiedImageError, OSError, Image.DecompressionBombError) as exc:
+    except (
+        ValueError,
+        SyntaxError,
+        UnidentifiedImageError,
+        OSError,
+        Image.DecompressionBombError,
+    ) as exc:
         raise InvalidReceiptImage("Invalid image file") from exc
