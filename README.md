@@ -1,6 +1,6 @@
 # PayLens | EasyPay AI service
 
-[Open the eight demonstration labs and Arabic speaking notes](notebooks/README.md)
+[Open the demonstration labs and Arabic speaking notes](notebooks/README.md)
 
 The repository owns **AI functionality only**: image normalization, Gemini extraction, category suggestions, warnings, and an authenticated integration API. EasyPay owns users, category CRUD and storage, corrections/approval, expense records, conversion and financial reporting. Both components are features of the same EasyPay application, not separate consumer apps.
 
@@ -63,7 +63,7 @@ Do not upload real financial documents to a third-party API without appropriate 
 
 ## Integration guide
 
-Use Python 3.12. Run the numbered labs offline with `python demo/run.py` or follow the notebook guide. Docker uses the Linux runtime lock. Only grant the trusted backend network access.
+Use Python 3.12. Run the numbered labs (Lab 09 downloads public samples on first use) with `python demo/run.py` or follow the notebook guide. Docker uses the Linux runtime lock. Only grant the trusted backend network access.
 
 | Requirement | Implementation | Owner of remaining work |
 |---|---|---|
