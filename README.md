@@ -13,7 +13,19 @@ python -m uvicorn app.main:app --reload
 python -m pytest -q
 ```
 
-The private API requires X-Service-Token on every route. Interactive docs are disabled. Copy .env.example to .env and replace SERVICE_API_KEY with a random secret. GET /health checks liveness. GET /ready checks receipt configuration only. SMS and external image processing default to off.
+The private API requires X-Service-Token on every route. The production entry point disables interactive docs. Copy .env.example to .env and replace SERVICE_API_KEY with a random secret. GET /health checks liveness. GET /ready checks receipt configuration only. SMS and external image processing default to off.
+
+## Local Swagger UI
+
+Use the same environment and `SERVICE_API_KEY` as above. Stop any server on port 8000, then run this from the repository root.
+
+```powershell
+python -m uvicorn dev:app --reload --host 127.0.0.1
+```
+
+Open [Swagger UI](http://127.0.0.1:8000/docs). Click **Authorize**, enter the raw value of `SERVICE_API_KEY` without a Bearer prefix, then try **GET /health**. Expect HTTP 200 and `{"status":"ok"}`. The browser loads Swagger UI assets from a CDN. Keep this entry point local. Only the documentation and schema are public on the local server. The five API operations still require the service token.
+
+To try **POST /v1/receipts/extract**, select a PNG in `notebooks/samples` and enter `[{"id":7,"name":"Groceries"},{"id":18,"name":"مطاعم"}]` for categories. This calls Gemini and requires configured, approved uploads. Use the offline notebooks for a demo without external requests.
 
 ## Trusted backend category contract
 
