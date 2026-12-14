@@ -1,4 +1,4 @@
-"""Synthetic fixtures. Expected labels are independent of live model responses."""
+"""Uploaded photographs with manually transcribed reference labels. Expected labels are independent of live model responses."""
 
 import json
 from pathlib import Path
@@ -9,12 +9,12 @@ from app.services.category_provider import Category
 
 USER = "00000000-0000-4000-8000-000000000001"
 CAT = [Category(id=7, name="Groceries"), Category(id=18, name="مطاعم")]
+SAMPLES = Path(__file__).resolve().parents[1] / "notebooks" / "samples"
+# No unambiguous currency is printed. Two dates are ambiguous or incomplete.
 CASES = [
-    ("en", "Metro", 115, "EGP", "2025-05-01", "Groceries"),
-    ("ar", "مطعم نور", 90, "EGP", "2025-05-02", "مطاعم"),
-    ("mixed", "Market", 24, "USD", "2025-05-03", "Groceries"),
-    ("rotated", "Metro", 115, "EGP", "2025-05-01", "Groceries"),
-    ("blank", None, None, None, None, None),
+    ("supermarket", "سوبر ماركت سيدرة", 146500, None, "2022-03-16", "Groceries"),
+    ("dining", "ميكاسا سوكاسا", 13685, None, None, "مطاعم"),
+    ("restaurant", "مطعم مزاج الأصفر", 9150, None, None, "مطاعم"),
 ]
 FIELDS = ["merchant", "total", "currency", "date", "suggested_category"]
 
@@ -24,11 +24,11 @@ def expected(i):
 
 
 def image(i):
-    return (Path(__file__).parent / (CASES[i][0] + ".png")).read_bytes()
+    return (SAMPLES / (CASES[i][0] + ".png")).read_bytes()
 
 
 def score(actual, truth):
-    return {key: actual.get(key) == truth[key] for key in FIELDS}
+    return {key: key in actual and actual[key] == truth[key] for key in FIELDS}
 
 
 @contextmanager

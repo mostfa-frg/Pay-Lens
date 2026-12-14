@@ -13,7 +13,7 @@ Choose the .venv kernel in any notebook and select **Run All**. Labs 01–08 inc
 | Lab | What to show | What to say |
 |---|---|---|
 | [01 Image](01_Image.ipynb) | Arabic receipt and rejected input | بنفحص محتوى الصورة وحجمها قبل ما تتبعت، وبنشيل الـ metadata. |
-| [02 Gemini](02_Gemini.ipynb) | Subtotal 100 vs total 115 | ده رد تجريبي. بنمرره على نفس كود التحقق اللي بنستخدمه مع Gemini. |
+| [02 Gemini](02_Gemini.ipynb) | Subtotal 13,000 vs net 13,685 | ده رد تجريبي. بنمرره على نفس كود التحقق اللي بنستخدمه مع Gemini. |
 | [03 Review](03_Review.ipynb) | Custom category 42 and a rejected label | الموديل بيقترح اسم، لكن الـ ID لازم ييجي من قائمة المستخدم. |
 | [04 FAQ](04_FAQ.ipynb) | Citation and unknown question | الإجابة من سؤال معتمد، ولو مفيش تطابق بنطلب توضيح. |
 | [05 Spending](05_Spending.ipynb) | Monthly comparison and swapped user | الباك إند هو اللي بيحسب. هنا بنجرب بأرقام افتراضية وبنرفض تقرير مستخدم تاني. |
@@ -21,7 +21,19 @@ Choose the .venv kernel in any notebook and select **Run All**. Labs 01–08 inc
 | [07 API](07_API.ipynb) | 401, retry and 503 | لو الرد غير صالح بنحاول مرة تانية، ولو فشلنا مش بنخترع أرقام. |
 | [08 Evaluation](08_Evaluation.ipynb) | Deliberate scoring error and optional live OCR | بنقيس كل حقل لوحده. نجاح اختبار الكود لوحده مش دليل على دقة الموديل. |
 
-For live OCR use Lab 08, verify your account has access to the configured model and set LIVE to True. The hidden prompt accepts a key for this kernel only. This sends synthetic images and category names to Google and may incur charges. Reset LIVE to False, restart the kernel and clear any private outputs before sharing. The older unnumbered notebook is historical.
+For live OCR use Lab 08, verify your account has access to the configured model and set LIVE to True. The hidden prompt accepts a key for this kernel only. Only enable this with approval to share the photos. This sends real receipt images and category names to Google and may incur charges. Reset LIVE to False, restart the kernel and clear any private outputs before sharing. The [full API walkthrough](EasyPay_Gemini_Receipt_Test.ipynb) runs the same three photos through the multipart endpoint.
+
+## Uploaded receipt photos
+
+Use these files in [local Swagger](../README.md#local-swagger-ui) or run the notebooks offline. These are the original photos. Review visible personal details before any further sharing. The labels in `demo/cases.py` are human transcriptions. The offline replies are simulated and measure validation behavior only.
+
+| Photo | Final amount | Notes |
+|---|---:|---|
+| [Supermarket](samples/supermarket.png) | 146500 | 16 March 2022 |
+| [Dining](samples/dining.png) | 13685 | 13000 + 650 + 35 |
+| [Restaurant](samples/restaurant.png) | 9150 | 8200 + 820 + 45 + 85 |
+
+The currency is unclear in all three photos. The two restaurant dates are ambiguous. The reference values use null in these cases.
 
 ## [09 · Real CORU test receipts](09_CORU.ipynb)
 

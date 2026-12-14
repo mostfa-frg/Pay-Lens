@@ -48,3 +48,18 @@ def test_sdk_wire(monkeypatch):
                 expected(0),
             ).values()
         )
+
+
+def test_uploaded_receipts():
+    from app.utils.images import normalize_receipt_image
+    from demo.cases import CASES, image
+
+    assert len(CASES) == 3
+    for index, total in enumerate([146500, 13685, 9150]):
+        raw = image(index)
+        assert raw.startswith(b"\x89PNG")
+        jpeg, mime = normalize_receipt_image(raw, 5 * 1024 * 1024)
+        assert mime == "image/jpeg" and jpeg.startswith(b"\xff\xd8")
+        assert expected(index)["total"] == total
+        assert expected(index)["currency"] is None
+        assert not score({}, expected(index))["currency"]
