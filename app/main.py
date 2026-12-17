@@ -12,7 +12,9 @@ from fastapi.responses import JSONResponse
 
 from app.api.receipts import require_service_auth, router
 from app.core.config import Settings, get_settings
-from app.services.assistant import SMS, Chat, Draft, Reply, answer, parse_sms
+from app.services.assistant import SMS, Draft, Reply, parse_sms
+from app.services.chat_security import Question, authorize
+from app.services.chat_graph import run_chat
 from app.services.receipt_prompt import VERSION
 
 app = FastAPI(
@@ -30,6 +32,8 @@ async def boundary(request: Request, call_next):
     settings = app.dependency_overrides.get(get_settings, get_settings)()
     request.state.trace = trace
     try:
+        if len(request.headers.getlist("x-service-token")) > 1:
+            raise HTTPException(401, "Invalid service credentials")
         require_service_auth(request.headers.get("X-Service-Token"), settings)
         while recent and recent[0] <= start - 60:
             recent.popleft()
@@ -95,8 +99,11 @@ async def ready(settings: Settings = Depends(require_service_auth)) -> dict[str,
 
 
 @app.post("/v1/chat", response_model=Reply)
-async def chat(data: Chat) -> Reply:
-    return answer(data)
+def chat(
+    data: Question, request: Request, settings: Settings = Depends(require_service_auth)
+) -> Reply:
+    owner, snapshot = authorize(request, data, settings)
+    return run_chat(data.question, owner, snapshot, settings.chat_reports_dir)
 
 
 @app.post("/v1/messages/parse", response_model=Draft)

@@ -141,15 +141,19 @@ def route(q, categories):
                         )
 
 
-def answer(data: Chat, today=None) -> Reply:
-    q = clean(data.question)
-    ar = bool(re.search("[ء-ي]", q))
-    stop = Reply(
+def unavailable(ar: bool) -> Reply:
+    return Reply(
         status="unavailable",
         answer="لا توجد إجابة موثوقة. وضّح السؤال أو تواصل مع الدعم."
         if ar
         else "No verified answer. Please rephrase or contact support.",
     )
+
+
+def answer(data: Chat, today=None) -> Reply:
+    q = clean(data.question)
+    ar = bool(re.search("[ء-ي]", q))
+    stop = unavailable(ar)
     if not q or unsafe(q):
         return stop
     query = route(q, data.categories)

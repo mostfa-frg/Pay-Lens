@@ -49,12 +49,12 @@ def test_http(client):
     assert data["requires_review"] and data["warnings"]
     assert client.post("/v1/chat", content=b"x" * 262145).status_code == 413
     bad = client.post("/v1/chat", json={"question": "sensitive"})
-    assert bad.status_code == 422 and "sensitive" not in bad.text
+    assert bad.status_code == 401 and "sensitive" not in bad.text
     assert (
         client.post(
             "/v1/chat", json={"user_id": user, "question": "my spending last month"}
-        ).json()["status"]
-        == "needs_analytics"
+        ).status_code
+        == 422
     )
     app.dependency_overrides[get_settings] = lambda: cfg.model_copy(
         update={"requests_per_minute": 1}

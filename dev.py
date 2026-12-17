@@ -18,13 +18,17 @@ def custom_openapi():
             title="PayLens AI", version=ai_app.version, routes=ai_app.routes
         )
         schema.setdefault("components", {})["securitySchemes"] = {
+            "ChatAssertion": {"type": "http", "scheme": "bearer"},
             "ServiceToken": {
                 "type": "apiKey",
                 "in": "header",
                 "name": "X-Service-Token",
-            }
+            },
         }
         schema["security"] = [{"ServiceToken": []}]
+        schema["paths"]["/v1/chat"]["post"]["security"] = [
+            {"ServiceToken": [], "ChatAssertion": []}
+        ]
         # Swagger's Authorize button supplies the token for every operation.
         for path in schema["paths"].values():
             for op in path.values():

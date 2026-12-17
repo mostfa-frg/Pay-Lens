@@ -81,26 +81,17 @@ Use Python 3.12. Run the numbered labs (Lab 09 downloads public samples on first
 |---|---|---|
 | FR-AI-01–07 | Multipart image, Gemini structured extraction, catalog match and review warnings | Backend redacts images, checks consent and converts currency. Mobile lets users edit drafts. |
 | FR-AI-08–09 | Every draft requires review, no writes | Backend handles duplicates, links and report inclusion. |
-| FR-AI-10–14 | POST /v1/chat processes approved FAQ aliases and monthly analytics | Backend supplies approved FAQ translations and authorized aggregates. |
+| FR-AI-10–14 | POST /v1/chat processes approved FAQ aliases and monthly analytics | Backend signs per-question assertions and publishes owner-scoped totals. |
 | FR-AI-15–16 | POST /v1/messages/parse accepts shared text when SMS_ENABLED=true | Mobile owns paste, permissions and any future capture. |
 
-### One chat endpoint
+### Authenticated chat
 
-The backend constructs all fields except question from authenticated, server-side records. Never proxy arbitrary client JSON. A shared service credential alone cannot prove ownership. This stateless interface has no database or payment permissions. It supports a controlled English and Arabic vocabulary. An exact normalized FAQ alias returns the approved answer and QA_Items ID. Send only approved entries for the user's locale. Ambiguous or unsupported requests return unavailable. No generative model receives chat or SMS content.
+The new POST /v1/chat body contains only a question. See the [security review, backend contract and Streamlit setup](docs/chat-review.md). Both the service token and a signed chat assertion are required. The previous two-request contract has been removed.
 
-First send the question with authorized context.
-
-```json
-{"user_id":"00000000-0000-4000-8000-000000000001","question":"How much did I spend on food this month?","categories":[{"id":7,"name":"Food","aliases":["الأكل"]}],"faqs":[]}
+```powershell
+python -m pip install -r requirements-chat-demo.txt
+python -m streamlit run streamlit_chat.py --server.address 127.0.0.1
 ```
-
-For needs_analytics, dispatch only the specified read operation (total, compare or breakdown) under the current authenticated account. Repost the same body with a facts field containing the following shape. Copy request into query. Use the real reporting month in YYYY-MM format. The example assumes December 2026.
-
-```json
-{"user_id":"00000000-0000-4000-8000-000000000001","query":{"operation":"total","period":"this_month","category_id":7},"rows":[{"period":"2026-12","amount":"125.75","currency":"EGP","category_id":7}]}
-```
-
-Compare needs one row each for this and last month. A breakdown needs one row per authorized category. Unfiltered totals have a null category. Set the service and backend to the same reporting timezone. Owner, query, periods, category identities and currency consistency are checked. The service cannot independently verify the truth of a backend total. Render strings as plain text with automatic direction. See Lab 05 for the complete exchange.
 
 ### SMS templates
 

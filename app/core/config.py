@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     max_upload_bytes: int = Field(default=5 * 1024 * 1024, ge=1, le=20 * 1024 * 1024)
     gemini_timeout_ms: int = Field(default=30_000, ge=1000, le=120_000)
     service_api_key: str = Field(default="", repr=False)
+    chat_public_key: str = Field(default="", repr=False)
+    chat_reports_dir: str = ""
     sms_enabled: bool = False
     receipt_uploads_approved: bool = False
     requests_per_minute: int = Field(60, ge=1, le=5000)
