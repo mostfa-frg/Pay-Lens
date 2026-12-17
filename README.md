@@ -2,7 +2,18 @@
 
 [Open the demonstration labs and Arabic speaking notes](notebooks/README.md)
 
-The repository owns **AI functionality only**: image normalization, Gemini extraction, category suggestions, warnings, and an authenticated integration API. EasyPay owns users, category CRUD and storage, corrections/approval, expense records, conversion and financial reporting. Both components are features of the same EasyPay application, not separate consumer apps.
+This repository contains the private AI service, an isolated bank-side reporting adapter and a local Streamlit lab. EasyPay owns login, authorization policy, accounting, approvals and payment execution.
+
+## Try the banking assistant
+
+```powershell
+python -m pip install -r requirements-chat-demo.txt
+python -m streamlit run streamlit_chat.py --server.address 127.0.0.1
+```
+
+Ask **My spending this month**, then **What about last month?** or **صرفت كام على الأكل الشهر ده؟**. Switch the synthetic account in the sidebar, inspect retrieval and run the security checks. No keys or bank connection are required.
+
+**Breaking change in 0.4** — [Read the issuer, Redis, SQL Server and mTLS integration guide](docs/chat-review.md) before deploying. Production requires a bank-issued single-use authorization and a separate read-only bank service. No SQL credentials or customer report directory belong in the AI runtime.
 
 ## Setup
 
@@ -13,7 +24,7 @@ python -m uvicorn app.main:app --reload
 python -m pytest -q
 ```
 
-The private API requires X-Service-Token on every route. The production entry point disables interactive docs. Copy .env.example to .env and replace SERVICE_API_KEY with a random secret. GET /health checks liveness. GET /ready checks receipt configuration only. SMS and external image processing default to off.
+The private API requires X-Service-Token on every route. The production entry point disables interactive docs. Copy .env.example to .env and replace SERVICE_API_KEY with a random secret. GET /health checks liveness. GET /ready checks receipt configuration only. SMS and external OCR text processing default to off. GET /ready/chat checks chat dependencies.
 
 ## Local Swagger UI
 
@@ -23,9 +34,9 @@ Use the same environment and `SERVICE_API_KEY` as above. Stop any server on port
 python -m uvicorn dev:app --reload --host 127.0.0.1
 ```
 
-Open [Swagger UI](http://127.0.0.1:8000/docs). Click **Authorize**, enter the raw value of `SERVICE_API_KEY` without a Bearer prefix, then try **GET /health**. Expect HTTP 200 and `{"status":"ok"}`. The browser loads Swagger UI assets from a CDN. Keep this entry point local. Only the documentation and schema are public on the local server. The five API operations still require the service token.
+Open [Swagger UI](http://127.0.0.1:8000/docs). Click **Authorize**, enter the raw value of `SERVICE_API_KEY` without a Bearer prefix, then try **GET /health**. Expect HTTP 200 and `{"status":"ok"}`. The browser loads Swagger UI assets from a CDN. Keep this entry point local. Only the documentation and schema are public on the local server. All API operations still require the service token.
 
-To try **POST /v1/receipts/extract**, select a PNG in `notebooks/samples` and enter `[{"id":7,"name":"Groceries"},{"id":18,"name":"مطاعم"}]` for categories. This calls Gemini and requires configured, approved uploads. Use the offline notebooks for a demo without external requests.
+To try **POST /v1/receipts/extract**, select a PNG in `notebooks/samples` and enter `[{"id":7,"name":"Groceries"},{"id":18,"name":"مطاعم"}]` for categories. This requires Tesseract with eng and ara. Only filtered OCR text and reviewed category labels go to Gemini after approval. Use the offline notebooks for a demo without external requests.
 
 ## Trusted backend category contract
 
@@ -81,7 +92,7 @@ Use Python 3.12. Run the numbered labs (Lab 09 downloads public samples on first
 |---|---|---|
 | FR-AI-01–07 | Multipart image, Gemini structured extraction, catalog match and review warnings | Backend redacts images, checks consent and converts currency. Mobile lets users edit drafts. |
 | FR-AI-08–09 | Every draft requires review, no writes | Backend handles duplicates, links and report inclusion. |
-| FR-AI-10–14 | POST /v1/chat processes approved FAQ aliases and monthly analytics | Backend signs per-question assertions and publishes owner-scoped totals. |
+| FR-AI-10–14 | POST /v1/chat handles bilingual help, scoped reports and transaction inquiries | Backend signs per-question assertions and publishes owner-scoped totals. |
 | FR-AI-15–16 | POST /v1/messages/parse accepts shared text when SMS_ENABLED=true | Mobile owns paste, permissions and any future capture. |
 
 ### Authenticated chat
@@ -100,6 +111,6 @@ Send JSON such as `{"text":"Paid EGP 25 at Metro on 2025-05-01"}`. Supported pat
 ### Operational limits
 
 * The single model call has one additional attempt for malformed output or selected transient errors, 1,024 output tokens per attempt and a shared timeout budget. Provider failure returns 503. No autonomous tools, retrieval index or persistent memory are needed for these bounded operations.
-* Set RECEIPT_UPLOADS_APPROVED=true only behind a backend that obtains consent and redacts sensitive pixels and labels before each request. EXIF removal cannot redact visible information. The switch is a deployment gate. No pixel-level PII detector is included. Treat image instructions as hostile and verify all drafts.
-* Trace logs include request ID, status, route, duration, model and prompt version. Rate limiting is per process. Enforce TLS, distributed user quotas, spend caps, hard request deadlines and body limits at the gateway. Keep secrets separate per environment. Disable provider uploads or revert the feature branch for rollback.
+* Set RECEIPT_UPLOADS_APPROVED=true only behind a backend that obtains consent and redacts sensitive pixels and labels before each request. Local OCR and pattern filtering reduce disclosure but cannot guarantee removal of all personal information. Treat image instructions as hostile and verify all drafts.
+* Trace logs include request ID, status, route, duration, model and prompt version. Chat uses Redis quotas. Other routes have a per-process limit. Enforce TLS, distributed user quotas, spend caps, hard request deadlines and body limits at the gateway. Keep secrets separate per environment. Disable provider uploads or revert the feature branch for rollback.
 * Before production agree on reporting rules, test against real backend accounts and consented labeled receipts, verify model availability and pricing, and run security, load, privacy and monitoring reviews. Offline fixtures test logic only. No production accuracy or cost claim is made.

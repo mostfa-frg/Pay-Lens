@@ -92,3 +92,8 @@ wcwidth==0.9.5
 websockets==16.0
 xxhash==4.1.0
 zstandard==0.26.0
+redis==8.2.1
+opentelemetry-api==1.46.2
+fakeredis==2.41.0
+lupa==2.9
+sortedcontainers==2.4.0

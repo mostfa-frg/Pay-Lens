@@ -1,0 +1,410 @@
+[
+  {
+    "id": 1,
+    "questions": [
+      "What can you do",
+      "Help",
+      "How can you help me",
+      "What can I ask"
+    ],
+    "answer": "Ask about receipts, SMS or spending. Try ‘My spending this month’, ‘Spending by category last month’ or ‘Compare this month with last month’. I cannot send money or change your account.",
+    "section": "help",
+    "language": "en",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 2,
+    "questions": [
+      "How do I scan a receipt",
+      "How do receipts work",
+      "How do I add a receipt",
+      "Can I upload a receipt",
+      "How do I upload a receipt",
+      "How do I photograph a receipt"
+    ],
+    "answer": "Use a JPEG, PNG or WebP receipt in the receipt feature. Check the extracted amount, currency, date, merchant and category before approval. Scanning alone does not confirm an expense.",
+    "section": "receipts",
+    "language": "en",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 3,
+    "questions": [
+      "How do categories work",
+      "Can I change the suggested category",
+      "What if the category is wrong"
+    ],
+    "answer": "A receipt suggestion uses your active categories. Check it before approval and choose the correct category if the suggestion is missing or wrong.",
+    "section": "categories",
+    "language": "en",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 4,
+    "questions": [
+      "How does SMS work",
+      "Does SMS confirm payment",
+      "Can you read my inbox"
+    ],
+    "answer": "When SMS import is enabled, a supported payment message can produce a draft for review. It does not verify settlement. Never share an OTP, PIN or your inbox here.",
+    "section": "sms",
+    "language": "en",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 5,
+    "questions": [
+      "Can you send money",
+      "Can you transfer money",
+      "Can you see my cards"
+    ],
+    "answer": "This chat is read-only. It can explain features and show your monthly spending reports. It cannot make payments or look up cards.",
+    "section": "security",
+    "language": "en",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 6,
+    "questions": [
+      "ممكن تعمل ايه",
+      "مساعدة",
+      "بتعمل ايه"
+    ],
+    "answer": "اسأل عن الإيصالات أو جرّب «صرفت كام الشهر ده» أو «قارن الشهر ده بالشهر اللي فات». لا أستطيع تحويل أموال أو تعديل حسابك.",
+    "section": "help",
+    "language": "ar",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 7,
+    "questions": [
+      "ازاي اضيف ايصال",
+      "ازاي ارفع ايصال",
+      "ازاي امسح ايصال ضوئيا",
+      "ازاي اصور الفاتورة",
+      "ازاي اضيف الإيصال"
+    ],
+    "answer": "استخدم صورة JPEG أو PNG أو WebP في خاصية الإيصالات. راجع المبلغ والعملة والتاريخ واسم التاجر والتصنيف قبل الاعتماد.",
+    "section": "receipts",
+    "language": "ar",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 8,
+    "questions": [
+      "ازاي اغير التصنيف",
+      "التصنيف غلط",
+      "ازاي التصنيف بيشتغل"
+    ],
+    "answer": "التصنيف المقترح من تصنيفاتك النشطة. راجعه واختار التصنيف الصحيح قبل اعتماد الإيصال.",
+    "section": "categories",
+    "language": "ar",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 9,
+    "questions": [
+      "هل الرسالة تثبت الدفع",
+      "ازاي استيراد الرسائل بيشتغل"
+    ],
+    "answer": "لو استيراد الرسائل مفعّل، الرسالة المدعومة بتنتج مسودة للمراجعة. الرسالة وحدها لا تثبت الدفع. لا تشارك رمز التحقق أو الرقم السري.",
+    "section": "sms",
+    "language": "ar",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 10,
+    "questions": [
+      "ممكن تحول فلوس",
+      "تقدر تحول فلوس"
+    ],
+    "answer": "المحادثة للقراءة فقط. أقدر أوضح خصائص التطبيق وأعرض تقارير مصروفاتك الشهرية.",
+    "section": "security",
+    "language": "ar",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 11,
+    "questions": [
+      "How do I protect my account"
+    ],
+    "answer": "Keep verification codes and card details private. If you suspect misuse, contact official bank support immediately.",
+    "section": "security",
+    "language": "en",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 12,
+    "questions": [
+      "ازاي احمي حسابي"
+    ],
+    "answer": "لا تشارك أكواد التأكيد أو بيانات البطاقة. لو لاحظت استخدام مشبوه تواصل مع دعم البنك الرسمي فورًا.",
+    "section": "security",
+    "language": "ar",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 13,
+    "questions": [
+      "How do I change my spending limit"
+    ],
+    "answer": "Review spending limits in the authenticated app. Chat cannot modify limits.",
+    "section": "limits",
+    "language": "en",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 14,
+    "questions": [
+      "ازاي اغير حد الصرف"
+    ],
+    "answer": "راجع حدود الإنفاق داخل التطبيق بعد تسجيل الدخول. المحادثة لا تعدّل الحدود.",
+    "section": "limits",
+    "language": "ar",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 15,
+    "questions": [
+      "How do I schedule a transfer"
+    ],
+    "answer": "Scheduled transfers use a future execution date. Verify the recipient, amount and date in the banking app before confirming.",
+    "section": "delayed",
+    "language": "en",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 16,
+    "questions": [
+      "ازاي احدد موعد تحويل"
+    ],
+    "answer": "التحويل المؤجل له تاريخ تنفيذ لاحق. راجع المستلم والمبلغ والتاريخ داخل التطبيق قبل التأكيد.",
+    "section": "delayed",
+    "language": "ar",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 17,
+    "questions": [
+      "What happens if a transfer fails"
+    ],
+    "answer": "Check the transfer status and account activity before retrying. If unclear, contact support to avoid a duplicate.",
+    "section": "transfers",
+    "language": "en",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 18,
+    "questions": [
+      "لو التحويل فشل اعمل ايه"
+    ],
+    "answer": "راجع حالة التحويل وسجل الحساب قبل إعادة المحاولة. لو مش متأكد تواصل مع الدعم لتجنب التكرار.",
+    "section": "transfers",
+    "language": "ar",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 19,
+    "questions": [
+      "How do I split a bill"
+    ],
+    "answer": "A shared bill assigns a share to each participant. Review the shares and payment status in the app.",
+    "section": "bills",
+    "language": "en",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 20,
+    "questions": [
+      "ازاي اقسم الفاتورة بيني وبين صحابي"
+    ],
+    "answer": "الفاتورة المشتركة بتحدد نصيب كل مشارك. راجع الأنصبة وحالة الدفع داخل التطبيق.",
+    "section": "bills",
+    "language": "ar",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 21,
+    "questions": [
+      "What if I scan a receipt twice"
+    ],
+    "answer": "Ask ‘Check for duplicates’. Compare the date, merchant and amount before approving. Chat never deletes or merges records.",
+    "section": "receipts",
+    "language": "en",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 22,
+    "questions": [
+      "لو صورت نفس الايصال مرتين هيحصل ايه"
+    ],
+    "answer": "جرّب «راجع المصاريف المكررة». قارن المبلغ والتاريخ والتاجر قبل الاعتماد. المحادثة لا تدمج ولا تحذف السجلات.",
+    "section": "receipts",
+    "language": "ar",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 23,
+    "questions": [
+      "I lost my card"
+    ],
+    "answer": "Contact your bank immediately using an official channel. Never type card details here.",
+    "section": "cards",
+    "language": "en",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 24,
+    "questions": [
+      "الكارت ضاع"
+    ],
+    "answer": "اتصل بالبنك فورًا من خلال قناة رسمية. لا تكتب بيانات البطاقة هنا.",
+    "section": "cards",
+    "language": "ar",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 25,
+    "questions": [
+      "What is included in my spending"
+    ],
+    "answer": "Reports use counted entries supplied by EasyPay. Month comparisons use the current month so far and the full previous month.",
+    "section": "reports",
+    "language": "en",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 26,
+    "questions": [
+      "ايه اللي داخل في مصاريفي"
+    ],
+    "answer": "التقرير بيستخدم المصروفات المحتسبة في إيزي باي. المقارنة بين الشهر الحالي حتى اليوم والشهر السابق بالكامل.",
+    "section": "reports",
+    "language": "ar",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 27,
+    "questions": [
+      "How do recurring payments work"
+    ],
+    "answer": "Recurring payments repeat on a schedule. Ask ‘My subscriptions’ for possible matches across two months. Verify each match in the app.",
+    "section": "recurring",
+    "language": "en",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 28,
+    "questions": [
+      "ازاي الدفع المتكرر بيشتغل"
+    ],
+    "answer": "الدفع المتكرر بيتنفذ حسب جدول. جرّب «اشتراكاتي» لمراجعة المدفوعات المتشابهة خلال شهرين.",
+    "section": "recurring",
+    "language": "ar",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 29,
+    "questions": [
+      "Contact support"
+    ],
+    "answer": "Use official in-app support. Do not share verification codes in chat.",
+    "section": "support",
+    "language": "en",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 30,
+    "questions": [
+      "عايز اكلم خدمة العملاء"
+    ],
+    "answer": "استخدم الدعم الرسمي بالتطبيق ولا تشارك أكواد التأكيد في المحادثة.",
+    "section": "support",
+    "language": "ar",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 31,
+    "questions": [
+      "How do I update my account"
+    ],
+    "answer": "Use the authenticated app for account changes. Chat cannot edit your profile.",
+    "section": "account",
+    "language": "en",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  },
+  {
+    "id": 32,
+    "questions": [
+      "ازاي اعدل حسابي"
+    ],
+    "answer": "عدّل بيانات الحساب من التطبيق بعد تسجيل الدخول. المحادثة لا تغير بياناتك.",
+    "section": "account",
+    "language": "ar",
+    "version": 1,
+    "source": "EasyPay feature guide",
+    "reviewed": "2026-12-17"
+  }
+]

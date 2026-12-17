@@ -85,6 +85,25 @@ class Chat(Contract):
 
 
 class Reply(Contract):
+    navigation: (
+        Literal[
+            "help",
+            "receipts",
+            "categories",
+            "sms",
+            "security",
+            "limits",
+            "delayed",
+            "transfers",
+            "bills",
+            "cards",
+            "reports",
+            "recurring",
+            "support",
+            "account",
+        ]
+        | None
+    ) = None
     status: Literal["answered", "needs_analytics", "unavailable"]
     answer: str
     source: str | None = None

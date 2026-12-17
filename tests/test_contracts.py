@@ -95,7 +95,10 @@ def test_document(doc):
     assert any("Document type" in w for w in result.warnings)
 
 
-def test_provider_retry():
+def test_provider_retry(monkeypatch):
+    monkeypatch.setattr(
+        "app.services.receipt_extractor.local_text", lambda _: "Total 55"
+    )
     good = dict(
         merchant="نور",
         total=55,

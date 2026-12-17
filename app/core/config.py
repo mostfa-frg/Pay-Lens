@@ -17,7 +17,14 @@ class Settings(BaseSettings):
     gemini_timeout_ms: int = Field(default=30_000, ge=1000, le=120_000)
     service_api_key: str = Field(default="", repr=False)
     chat_public_key: str = Field(default="", repr=False)
-    chat_reports_dir: str = ""
+    chat_next_public_key: str = Field(default="", repr=False)
+    chat_redis_url: str = Field(default="", repr=False)
+    chat_bank_url: str = ""
+    chat_ca: str = ""
+    chat_cert: str = ""
+    chat_key: str = ""
+    chat_user_rpm: int = Field(60, ge=1, le=1000)
+    chat_session_rpm: int = Field(30, ge=1, le=1000)
     sms_enabled: bool = False
     receipt_uploads_approved: bool = False
     requests_per_minute: int = Field(60, ge=1, le=5000)

@@ -15,6 +15,7 @@ def test_local_docs_keep_service_auth(monkeypatch):
         assert set(spec["paths"]) == {
             "/health",
             "/ready",
+            "/ready/chat",
             "/v1/receipts/extract",
             "/v1/chat",
             "/v1/messages/parse",

@@ -13,12 +13,21 @@ from fastapi.responses import JSONResponse
 from app.api.receipts import require_service_auth, router
 from app.core.config import Settings, get_settings
 from app.services.assistant import SMS, Draft, Reply, parse_sms
-from app.services.chat_security import Question, authorize
+from app.services.chat_security import (
+    Question,
+    authorize,
+    admit,
+    redis_store,
+    public_key,
+)
+from app.services.chat_reports import remote, bank_client
+from redis import RedisError
+from time import time
 from app.services.chat_graph import run_chat
 from app.services.receipt_prompt import VERSION
 
 app = FastAPI(
-    title="PayLens AI", version="0.3.0", docs_url=None, redoc_url=None, openapi_url=None
+    title="PayLens AI", version="0.4.0", docs_url=None, redoc_url=None, openapi_url=None
 )
 app.include_router(router)
 recent = deque()
@@ -37,9 +46,13 @@ async def boundary(request: Request, call_next):
         require_service_auth(request.headers.get("X-Service-Token"), settings)
         while recent and recent[0] <= start - 60:
             recent.popleft()
-        if len(recent) >= settings.requests_per_minute:
+        if (
+            request.url.path != "/v1/chat"
+            and len(recent) >= settings.requests_per_minute
+        ):
             raise HTTPException(429, "Please retry later")
-        recent.append(start)
+        if request.url.path != "/v1/chat":
+            recent.append(start)
         if request.method == "POST":
             size = request.headers.get("content-length", "")
             if (
@@ -52,6 +65,8 @@ async def boundary(request: Request, call_next):
             limit = (
                 settings.max_upload_bytes + 65536
                 if request.url.path == "/v1/receipts/extract"
+                else 4096
+                if request.url.path == "/v1/chat"
                 else 262144
             )
             if int(size) > limit:
@@ -98,12 +113,42 @@ async def ready(settings: Settings = Depends(require_service_auth)) -> dict[str,
     return {"status": "configured"}
 
 
+def chat_services(cfg: Settings = Depends(get_settings)):
+    return lambda: redis_store(cfg.chat_redis_url), remote
+
+
+@app.get("/ready/chat")
+def chat_ready(cfg: Settings = Depends(require_service_auth)):
+    try:
+        public_key(cfg.chat_public_key)
+        if cfg.chat_next_public_key:
+            public_key(cfg.chat_next_public_key)
+        redis_store(cfg.chat_redis_url).ping()
+        with bank_client(cfg) as client:
+            client.get("/internal/ready").raise_for_status()
+        return {"status": "ready"}
+    except Exception:
+        raise HTTPException(503, "Chat unavailable") from None
+
+
 @app.post("/v1/chat", response_model=Reply)
 def chat(
-    data: Question, request: Request, settings: Settings = Depends(require_service_auth)
+    data: Question,
+    request: Request,
+    settings: Settings = Depends(require_service_auth),
+    services=Depends(chat_services),
 ) -> Reply:
-    owner, snapshot = authorize(request, data, settings)
-    return run_chat(data.question, owner, snapshot, settings.chat_reports_dir)
+    ident = authorize(request, data, settings)
+    get_store, transport = services
+    try:
+        store = get_store()
+        admit(store, ident, settings)
+        result = run_chat(data, ident, request, settings, transport)
+        if time() >= ident.expiry or store.get(ident.session) != str(ident.owner):
+            raise HTTPException(401, "Session expired")
+        return result
+    except (RedisError, ValueError, OSError):
+        raise HTTPException(503, "Chat unavailable") from None
 
 
 @app.post("/v1/messages/parse", response_model=Draft)

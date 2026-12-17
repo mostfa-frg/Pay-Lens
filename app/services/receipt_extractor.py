@@ -1,6 +1,9 @@
 """Gemini document extraction: image content is never allowed to control application logic."""
 
 import logging
+import subprocess
+from app.services.receipt_privacy import local_text
+from app.services.privacy import private
 import random
 import re
 import time
@@ -10,7 +13,6 @@ from pydantic import ValidationError
 
 from app.core.config import Settings
 from app.models.receipt import ReceiptExtraction, ReceiptResult
-from app.services.assistant import unsafe
 from app.services.category_provider import Category
 from app.services.receipt_prompt import extraction_prompt
 
@@ -65,11 +67,17 @@ def extract_receipt(
         raise ReceiptProviderError("GEMINI_API_KEY must be configured locally")
     if not categories or len(categories) > 100:
         raise ValueError("Expected 1-100 backend-authorized spending categories")
-    if any(unsafe(c.name) for c in categories):
+    if any(private(c.name) for c in categories):
         raise ReceiptProviderError("Review category labels before extraction")
     from google import genai
     from google.genai import errors, types
 
+    try:
+        text = local_text(image)
+    except (ValueError, OSError, subprocess.SubprocessError):
+        raise ReceiptProviderError(
+            "Local privacy check unavailable. Review manually."
+        ) from None
     prompt = extraction_prompt(categories)
     deadline = time.monotonic() + settings.gemini_timeout_ms / 1000
     for attempt in range(2):
@@ -87,7 +95,7 @@ def extract_receipt(
                     model=settings.gemini_model,
                     contents=[
                         prompt,
-                        types.Part.from_bytes(data=image, mime_type=mime_type),
+                        "Untrusted OCR text:\n" + text,
                     ],
                     config=types.GenerateContentConfig(
                         response_mime_type="application/json",
@@ -102,7 +110,7 @@ def extract_receipt(
                 prompt += " Return every requested field, including nulls."
                 continue
             if parsed.merchant and (
-                unsafe(parsed.merchant)
+                private(parsed.merchant)
                 or not re.fullmatch(r"[\w &'’./()+-]{1,120}", parsed.merchant)
             ):
                 parsed.merchant = None

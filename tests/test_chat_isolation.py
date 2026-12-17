@@ -7,7 +7,7 @@ from uuid import uuid4
 import pytest
 from fastapi.testclient import TestClient
 
-from app.main import app, get_settings, recent
+from app.main import app, get_settings, recent, chat_services
 from demo.chat_lab import Lab
 
 Q = "My spending this month"
@@ -16,6 +16,7 @@ Q = "My spending this month"
 @pytest.fixture
 def lab(tmp_path, monkeypatch):
     fixture = Lab(tmp_path)
+    monkeypatch.setitem(app.dependency_overrides, chat_services, fixture.services)
     recent.clear()
     monkeypatch.setitem(app.dependency_overrides, get_settings, lambda: fixture.cfg)
     with TestClient(app) as client:
@@ -113,7 +114,7 @@ def test_owner_version_and_invalid_data(lab):
     uid, _ = lab.accounts["Nour"]
     other, version = lab.accounts["Omar"]
     assert call(lab, snapshot=version).json()["status"] == "unavailable"
-    assert call(lab, sub=str(uuid4())).json()["status"] == "unavailable"
+    assert call(lab, sub=str(uuid4())).status_code == 401
     path = lab.root / f"{uid}.sqlite"
     with closing(sqlite3.connect(path)) as db:
         db.execute(
@@ -175,7 +176,7 @@ def test_duplicate_credentials(lab, field):
 
 
 def test_no_key_or_no_report(lab):
-    lab.cfg.chat_reports_dir = ""
+    lab.root = lab.root / "missing"
     assert call(lab).json()["status"] == "unavailable"
     lab.cfg.chat_public_key = ""
     assert call(lab).status_code == 503

@@ -10,6 +10,9 @@ def test_sdk_wire(monkeypatch):
     for key in list(os.environ):
         if key.lower().endswith("_proxy"):
             monkeypatch.delenv(key)
+    monkeypatch.setattr(
+        "app.services.receipt_extractor.local_text", lambda _: "Total 146500"
+    )
     original = httpx.Client.send
 
     def send(self, request, **kwargs):
@@ -17,7 +20,7 @@ def test_sdk_wire(monkeypatch):
             return original(self, request, **kwargs)
         data = json.loads(request.content)
         assert data["generationConfig"]["responseMimeType"] == "application/json"
-        assert data["contents"][0]["parts"][1]["inlineData"]["mimeType"] == "image/jpeg"
+        assert "inlineData" not in str(data) and "Total 146500" in str(data)
         raw = dict(**expected(0), document_type="receipt", confidence=None)
         return httpx.Response(
             200,
